@@ -8,8 +8,7 @@ public class Player extends Service{
   if(i==null||"stop".equals(i.getAction())){stopSelf();return START_NOT_STICKY;}
   String name=i.getStringExtra("name");
   NotificationManager n=getSystemService(NotificationManager.class);
-  n.createNotificationChannel(new NotificationChannel("a","تنبيهات الصلاة",NotificationManager.IMPORTANCE_HIGH){{setSound(null,null);}});
-  PendingIntent stop=PendingIntent.getService(this,2,new Intent(this,Player.class).setAction("stop"),PendingIntent.FLAG_IMMUTABLE);
+  NotificationChannel ch=new NotificationChannel("a","تنبيهات الصلاة",NotificationManager.IMPORTANCE_HIGH);ch.setSound(null,null);n.createNotificationChannel(ch);  PendingIntent stop=PendingIntent.getService(this,2,new Intent(this,Player.class).setAction("stop"),PendingIntent.FLAG_IMMUTABLE);
   boolean isAdhan=name!=null||(mp!=null&&adhan);
   startForeground(1,new Notification.Builder(this,"a").setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
    .setContentTitle(name!=null?"حان وقت صلاة "+name:isAdhan?"حان وقت الصلاة":"تذكير")
